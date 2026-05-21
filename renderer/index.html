@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />
+  <title>Transcriber</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Upload screen ─────────────────────────────────────── -->
+  <div id="upload" class="screen active">
+
+    <!-- ffmpeg missing state (hidden by default) -->
+    <div id="ffmpeg-missing">
+      <div class="warn-icon">⚠</div>
+      <h2 class="warn-title">ffmpeg not found</h2>
+      <p class="warn-body">Transcriber requires ffmpeg on your system PATH to extract audio from video files.</p>
+      <div class="hint-box">
+        <p><strong>macOS</strong> &nbsp;&nbsp;<code>brew install ffmpeg</code></p>
+        <p><strong>Ubuntu / Debian</strong> &nbsp;&nbsp;<code>sudo apt install ffmpeg</code></p>
+        <p><strong>Windows</strong> &nbsp;&nbsp;<code>choco install ffmpeg</code></p>
+      </div>
+      <p class="muted small">Restart Transcriber after installing.</p>
+    </div>
+
+    <!-- Normal upload UI -->
+    <div id="upload-ui">
+      <h1>Transcriber</h1>
+      <div id="dropzone" role="button" tabindex="0" aria-label="Drop a video file or click Browse files">
+        <div class="drop-icon">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="36" height="36" rx="9" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M21 27V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15 21l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="drop-label">Drop a video file here</p>
+        <p class="drop-sub">or</p>
+        <button id="browse-btn" type="button">Browse files</button>
+        <p class="accepted">.mp4 &nbsp; .mkv &nbsp; .mov &nbsp; .avi &nbsp; .webm</p>
+      </div>
+      <p class="footer-note">
+        First run downloads the Whisper small model (~480&nbsp;MB) to
+        <code>~/.cache/huggingface/</code>.<br>Subsequent runs are instant.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── Processing screen ─────────────────────────────────── -->
+  <div id="processing" class="screen">
+    <div class="ring-wrap">
+      <svg class="progress-ring" width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">
+        <circle class="ring-bg" cx="80" cy="80" r="70" />
+        <circle class="ring-fg" cx="80" cy="80" r="70" />
+      </svg>
+      <span class="ring-pct" aria-live="polite">0%</span>
+    </div>
+    <p id="stage-label" class="stage-label" aria-live="polite">Preparing…</p>
+    <button id="cancel-btn" type="button" class="ghost">Cancel</button>
+  </div>
+
+  <!-- ── Done screen ────────────────────────────────────────── -->
+  <div id="done" class="screen">
+    <div class="check-wrap" aria-hidden="true">
+      <svg class="check-svg" width="80" height="80" viewBox="0 0 80 80">
+        <circle class="check-circle" cx="40" cy="40" r="36" />
+        <polyline class="check-mark" points="24,40 35,52 57,27" />
+      </svg>
+    </div>
+    <h2 class="done-title">Transcription complete</h2>
+    <p id="output-path" class="output-path"></p>
+    <div class="done-actions">
+      <button id="reveal-btn" type="button">Show in folder</button>
+      <button id="again-btn" type="button" class="secondary">Transcribe another</button>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
